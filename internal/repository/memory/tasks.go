@@ -54,7 +54,7 @@ func (s *Store) ListTasks(ctx context.Context, projectID string) ([]domain.Task,
 	defer s.mu.RUnlock()
 	items := make([]domain.Task, 0, len(s.tasks))
 	for _, task := range s.tasks {
-		if task.ProjectID == projectID {
+		if task.ProjectID == projectID && task.DeletedAt == nil {
 			items = append(items, cloneTask(task))
 		}
 	}
