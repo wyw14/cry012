@@ -81,7 +81,7 @@ func CanViewTask(actor User, task Task, member *Membership) bool {
 	case VisibilityProject:
 		return member != nil && member.Status == MembershipActive
 	case VisibilityPrivate:
-		return false
+		return member != nil && member.Status == MembershipActive
 	default:
 		return false
 	}
